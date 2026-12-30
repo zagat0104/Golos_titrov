@@ -1,397 +1,212 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1a0636">
-<title>Голос субтитров</title>
+<meta name="theme-color" content="#170a2b">
+<title>Голос субтитров — улучшенная версия</title>
 <style>
-:root{color-scheme:dark;--tx:#fff4fb;--mut:#c9a9d6;--pink:#ff3d9a;--org:#ff9a3d;--teal:#19f0d0;--bd:rgba(255,80,170,.4)}
-*{box-sizing:border-box}
-html{background:#0b0720}
-body{margin:0;min-height:100vh;color:var(--tx);font:16px/1.4 system-ui,Roboto,sans-serif;padding:calc(12px + env(safe-area-inset-top,0px)) 12px calc(40px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,#1a0636,#4a0f6b 35%,#b3166f 70%,#ff6a3d) fixed}
-main{max-width:680px;margin:auto}
-h1{margin:8px 0 14px;text-align:center;font:italic 900 34px/1 Impact,"Arial Narrow",sans-serif;letter-spacing:2px;text-transform:uppercase;color:#ffb347;text-shadow:0 0 12px var(--pink),3px 3px 0 #2a0845}
-.card{background:rgba(14,6,32,.8);border:1px solid var(--bd);border-radius:16px;padding:12px;margin-bottom:12px}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
-button,select,.file{font:600 15px system-ui,sans-serif;border-radius:12px;border:1px solid var(--bd);background:#241042;color:var(--tx);padding:11px 14px;min-height:46px}
-button.main{flex:1;border:0;color:#1a0420;background:linear-gradient(90deg,var(--pink),var(--org));font-weight:800;text-transform:uppercase}
-button:disabled{opacity:.45}
-label{display:flex;gap:8px;align-items:center;flex:1 1 100%;font-size:14px}
-input[type=range]{flex:1;accent-color:var(--pink)}
-textarea{width:100%;background:#241042;color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:10px;font:15px system-ui}
-progress{width:100%;accent-color:var(--teal)}
-#stage{position:relative;background:#000;border-radius:12px;overflow:hidden;touch-action:none;aspect-ratio:16/9;margin:auto}
-video{width:100%;height:100%;display:block;object-fit:contain}
-#box{position:absolute;border:2px solid var(--teal);box-shadow:0 0 12px var(--teal);pointer-events:none}
-#hud{position:absolute;left:6px;right:6px;top:6px;font-size:12px;line-height:1.35;background:rgba(0,0,0,.65);border-radius:8px;padding:4px 8px;pointer-events:none}
-#h1{color:var(--teal);font-weight:700}
-#st{font-size:14px;color:var(--teal);margin-top:8px}
-#who{font-weight:800;text-transform:uppercase;color:var(--org);min-height:22px}
-#now{font-size:20px;font-weight:600;min-height:56px}
-.ch{border-top:1px solid var(--bd);padding:10px 0}
-summary{font-weight:800;text-transform:uppercase;min-height:32px}
-p{color:var(--mut);font-size:13px;margin:8px 0 0}
+:root{color-scheme:dark;--bg:#10091d;--card:#1b1229;--line:#50365e;--pink:#ff4d9d;--orange:#ffad59;--teal:#5ff4d5;--text:#fff5fb;--muted:#c8b3d2;--danger:#ff7777;--good:#76e6a8}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;min-height:100vh;padding:calc(12px + env(safe-area-inset-top)) 12px calc(34px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at 85% 0,#45204f 0,#1d102c 38%,#10091d 78%);color:var(--text);font:15px/1.45 system-ui,Roboto,sans-serif}main{max-width:760px;margin:auto}header{text-align:center;padding:8px 0 16px}header .kicker{color:var(--orange);font-size:11px;font-weight:800;letter-spacing:3px}h1{margin:3px 0 3px;font-size:clamp(34px,8vw,52px);line-height:1;font-weight:1000;font-style:italic;letter-spacing:-1.5px;color:#ff79b5;text-shadow:2px 3px 0 #572d70,0 0 20px #ff3f9c88}header p{margin:8px 0 0;color:var(--muted)}.card{padding:14px;margin:12px 0;border:1px solid #6e467855;border-radius:18px;background:linear-gradient(145deg,#241532ed,#170f25f5);box-shadow:0 12px 30px #0003}.card h2{margin:0 0 10px;color:var(--orange);font-size:16px;letter-spacing:.3px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}button,select,.filebtn{font:700 14px system-ui;border-radius:12px;border:1px solid #81517b88;background:#2c1c3e;color:var(--text);padding:11px 13px;min-height:44px}button{cursor:pointer}button.primary{border:0;background:linear-gradient(95deg,var(--pink),var(--orange));color:#210d23;font-weight:900}button:disabled{opacity:.42;cursor:not-allowed}button.small{min-height:36px;padding:7px 10px;font-size:12px}.row>button{flex:1}.status{border-radius:11px;background:#120d1b;padding:10px 12px;color:var(--teal);font-size:13px;min-height:40px;overflow-wrap:anywhere}.subtle{color:var(--muted);font-size:12px;margin:8px 0 0}.stage{position:relative;width:100%;aspect-ratio:16/9;background:#050408;border-radius:13px;overflow:hidden;touch-action:none;border:1px solid #685070}.stage video{display:block;width:100%;height:100%;object-fit:contain}.stage .shade{position:absolute;inset:0;pointer-events:none}.stage #box{position:absolute;border:2px solid var(--teal);box-shadow:0 0 12px #42f5d399;background:#38f3d012;pointer-events:none}.stage #box:after{content:'ОБЛАСТЬ СУБТИТРОВ';position:absolute;top:-21px;left:0;padding:2px 5px;background:#003d37;color:#b8fff0;font-size:9px;font-weight:900;white-space:nowrap}.stage .stageInfo{position:absolute;top:6px;left:6px;right:6px;padding:5px 8px;border-radius:7px;background:#0009;font-size:11px;color:#fff;pointer-events:none}.field{display:block;margin:10px 0;color:#e8d8ec;font-size:13px}.field>span{display:flex;justify-content:space-between;gap:8px;margin-bottom:4px}.field input[type=range]{width:100%;accent-color:var(--pink)}select{width:100%;min-width:0;padding:10px}input[type=checkbox]{accent-color:var(--pink);width:18px;height:18px;vertical-align:middle}input[type=file]{max-width:100%;font-size:12px}.currentWho{color:var(--orange);font-weight:900;text-transform:uppercase;min-height:22px}.currentText{font-size:20px;font-weight:650;min-height:52px;overflow-wrap:anywhere}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.metric{background:#100b19;border:1px solid #63476d66;border-radius:10px;padding:8px}.metric b{display:block;font-size:18px;color:var(--teal)}.metric small{font-size:10px;color:var(--muted)}.character{padding:10px 0;border-top:1px solid #684b7055}.character:first-child{border-top:0}.character b{display:block;margin-bottom:6px}.character .controls{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px}.character select{min-width:0}.history button{display:block;width:100%;text-align:left;margin:6px 0;padding:9px 11px;font-weight:500;overflow-wrap:anywhere}.pill{display:inline-block;border:1px solid #805f8c;border-radius:100px;padding:2px 8px;font-size:10px;color:var(--muted)}.warn{color:var(--orange)}.ok{color:var(--good)}.error{color:var(--danger)}details summary{font-weight:900;color:var(--orange);cursor:pointer;padding:3px 0}textarea{width:100%;min-height:74px;border-radius:10px;padding:10px;background:#130d20;border:1px solid var(--line);color:white;font:14px system-ui}progress{width:100%;height:9px;accent-color:var(--pink)}.hidden{display:none!important}.footer{text-align:center;color:#8f789a;font-size:11px;margin:18px 0}
 </style>
 </head>
-<body>
-<main>
-<h1>Голос субтитров</h1>
-<p style="text-align:center;margin:-8px 0 12px">версия 4</p>
-<div class="card">
-  <div class="row"><button id="load" class="main">1. Загрузить нейроголоса</button></div>
-  <progress id="bar" value="0" max="1" hidden></progress>
-  <div id="st">Первый раз скачивается около 400 МБ. Подключите Wi-Fi.</div>
-</div>
-<div class="card">
-  <div id="stage"><video id="v" playsinline muted></video><div id="box"></div><div id="hud"><div id="h1">Включите камеру</div><div id="h2"></div></div></div>
-  <div class="row"><button id="cam" class="main">2. Камера</button><button id="go" class="main" disabled>3. Старт</button><button id="reset">Рамка заново</button></div>
-  <div class="row" id="camctl"></div>
-  <p>Обведите пальцем место, где идут субтитры.</p>
-</div>
-<div class="card">
-  <div id="who"></div><div id="now">—</div><p id="lat"></p>
-  <p id="qn"></p>
-  <div class="row"><button id="again">Повторить</button><button id="skip">Пропустить</button></div>
-  <div class="row"><label>Громкость <input id="vol" type="range" min="0.3" max="1.8" step="0.1"></label><label>Темп <input id="speed" type="range" min="0.9" max="1.5" step="0.05"></label><label>Качество голоса <input id="steps" type="range" min="3" max="12" step="1"></label></div>
-  <div class="row"><label class="file">Проверить по скриншоту <input id="file" type="file" accept="image/*"></label></div>
-</div>
-<details class="card"><summary>История реплик</summary><p>Нажмите на реплику, чтобы услышать её ещё раз.</p><div id="log"></div></details>
-<details class="card" open><summary>Голоса героев</summary><p>Герои появляются сами. Всего 5 мужских и 5 женских голосов.</p><div id="chars"></div></details>
-<details class="card"><summary>Настройки</summary>
-  <div class="row"><label><input id="hints" type="checkbox"> Читать подсказки заданий</label></div>
-  <p>Произношение: по одной замене в строке, слово=как читать</p><textarea id="dict" rows="3"></textarea>
-  <div class="row"><button id="wipe">Сбросить героев</button></div>
-</details>
+<body><main>
+<header><div class="kicker">VICE CITY • LIVE DUBBING</div><h1>ГОЛОС СУБТИТРОВ</h1><p>Полные реплики. Отдельные голоса героев. Обработка на телефоне.</p></header>
+<section class="card"><h2>1. Подготовка нейроголосов</h2><button id="load" class="primary" style="width:100%">Загрузить модели и голоса</button><progress id="progress" value="0" max="1" class="hidden"></progress><div id="status" class="status" style="margin-top:9px">Для первого запуска требуется интернет и свободная память. Загруженные модели сохраняются в кэше браузера.</div><p class="subtle">Распознавание и озвучивание выполняются на устройстве. Сервер не получает изображение камеры или текст субтитров.</p></section>
+<section class="card"><h2>2. Камера и область субтитров</h2><div class="stage" id="stage"><video id="video" playsinline muted></video><div id="box"></div><div class="stageInfo" id="cameraInfo">Камера выключена</div></div><div class="row"><button id="camera" class="primary">Включить камеру</button><button id="resetRegion">Сбросить рамку</button></div><div class="row"><button id="start" class="primary" disabled>Начать озвучивание</button><button id="stop" disabled>Остановить</button></div><p class="subtle">После включения камеры обведите пальцем только прямоугольник субтитров. Включите обе строки, если они бывают в игре. Не захватывайте мини-карту и подсказки справа.</p><div id="cameraControls"></div></section>
+<section class="card"><h2>3. Текущая реплика</h2><div class="currentWho" id="who">ОЖИДАНИЕ</div><div class="currentText" id="current">—</div><div class="subtle" id="recognition">Распознанный текст появится здесь.</div><div class="metrics"><div class="metric"><b id="frameCount">0</b><small>кадров проверено</small></div><div class="metric"><b id="queueCount">0</b><small>реплик в очереди</small></div><div class="metric"><b id="backend">—</b><small>режим вычислений</small></div></div><div class="row"><button id="repeat">Повторить реплику</button><button id="skip">Пропустить текущую</button></div></section>
+<section class="card"><h2>4. Настройка персонажей</h2><p class="subtle">Люсия и Джейсон заранее добавлены. Имена, которые реально распознаются перед двоеточием в субтитрах, получают отдельные профили автоматически.</p><div id="characters"></div><div class="row"><button id="addCharacter">Добавить персонажа</button></div><label class="field">Если имя говорящего в субтитрах отсутствует<select id="fallback"><option value="Без имени">Использовать голос «Без имени»</option><option value="Последний говорящий">Использовать последнего определённого героя</option><option value="Рассказчик">Использовать рассказчика</option><option value="Не озвучивать">Не озвучивать такие строки</option></select></label></section>
+<section class="card"><h2>5. Качество и поведение</h2><label class="field"><span>Громкость <b id="volumeValue">100%</b></span><input id="volume" type="range" min="0.3" max="1.5" step="0.05" value="1"></label><label class="field"><span>Скорость речи <b id="speedValue">1.00×</b></span><input id="speed" type="range" min="0.85" max="1.35" step="0.05" value="1"></label><label class="field"><span>Качество синтеза <b id="stepsValue">5 шагов</b></span><input id="steps" type="range" min="3" max="10" step="1" value="5"></label><label class="field"><span>Чувствительность OCR <b id="confidenceValue">55%</b></span><input id="confidence" type="range" min="35" max="90" step="5" value="55"></label><label><input id="readHints" type="checkbox"> Читать подсказки/текст заданий внутри рамки</label><label><input id="rememberSpeaker" type="checkbox" checked> Если выбран профиль «Без имени», использовать последнего определённого героя</label><p class="subtle">Более высокая чувствительность уменьшает ошибки, но может пропускать мелкий текст. Для начала оставьте 55%.</p></section>
+<section class="card"><h2>6. Проверка распознавания</h2><label class="field">Загрузить скриншот игры для проверки (необязательно)<input id="imageFile" type="file" accept="image/*"></label><div class="row"><button id="scanImage">Распознать скриншот</button><button id="speakTest">Озвучить результат</button></div><div id="debugText" class="status" style="margin-top:9px">Здесь появится результат OCR без автоматической озвучки.</div></section>
+<details class="card" open><summary>История реплик</summary><p class="subtle">Нажмите на запись, чтобы прослушать её полностью.</p><div id="history" class="history"></div></details>
+<details class="card"><summary>Словарь произношения</summary><p class="subtle">Одна замена на строку: слово=как читать. Например: GTA=джи-ти-эй</p><textarea id="dictionary" placeholder="GTA=джи-ти-эй"></textarea></details>
+<details class="card"><summary>Диагностика</summary><div id="diagnostics" class="status">Модели ещё не загружены.</div><p class="subtle">Если распознаётся не весь текст, сначала проверьте рамку и поле «Распознанный текст». Если в нём полная фраза, но звук не воспроизводится — проверьте очередь и громкость.</p></details>
+<div class="footer">GTA VOICE AI • локальная обработка на устройстве • build 5.0</div>
 </main>
 <script type="module">
+'use strict';
 const $=id=>document.getElementById(id);
-const ORT="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/";
-const TTS="https://huggingface.co/supertone-oss-archive/supertonic-3/resolve/main/";
-const REC="https://huggingface.co/PaddlePaddle/eslav_PP-OCRv5_mobile_rec_onnx/resolve/main/";
-const NAR="Рассказчик",DEF={x:.15,y:.68,w:.7,h:.3};
-const VOICES=[["M1","Мужской 1"],["M2","Мужской 2"],["M3","Мужской 3"],["M4","Мужской 4"],["M5","Мужской 5"],["F1","Женский 1"],["F2","Женский 2"],["F3","Женский 3"],["F4","Женский 4"],["F5","Женский 5"]];
-let cfg={region:DEF,chars:{},vol:1.1,speed:1.05,steps:5,hints:false,dict:""};
-try{cfg={...cfg,...JSON.parse(localStorage.getItem("gvn")||"{}")}}catch(e){}
-cfg.chars[NAR]??={voice:"M2",mute:false};
-const save=()=>{try{localStorage.setItem("gvn",JSON.stringify(cfg))}catch(e){}};
-const say=t=>{$("st").textContent=t;$("h1").textContent=t};
-let ort,ocr,dict,dp,te,ve,voc,ttsCfg,indexer,styles={},ready=false,ep="wasm",lock=Promise.resolve();
-const run=(s,f)=>{const p=lock.then(()=>s.run(f));lock=p.catch(()=>{});return p};
+const ORT='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/';
+const TTS='https://huggingface.co/supertone-oss-archive/supertonic-3/resolve/aafc6e32416a594460b32413efc49d7fe4ce6d46/';
+const REC='https://huggingface.co/PaddlePaddle/eslav_PP-OCRv5_mobile_rec_onnx/resolve/9a32171/';
+const NARRATOR='Рассказчик',UNKNOWN='Без имени';
+const VOICES=[['M1','Мужской 1'],['M2','Мужской 2'],['M3','Мужской 3'],['M4','Мужской 4'],['M5','Мужской 5'],['F1','Женский 1'],['F2','Женский 2'],['F3','Женский 3'],['F4','Женский 4'],['F5','Женский 5']];
+const DEFAULT_REGION={x:.12,y:.68,w:.76,h:.28};
+let cfg={region:DEFAULT_REGION,characters:{[NARRATOR]:{voice:'M2'},'Люсия':{voice:'F2'},'Джейсон':{voice:'M2'},[UNKNOWN]:{voice:'M3'}},volume:1,speed:1,steps:5,confidence:55,readHints:false,rememberSpeaker:true,fallback:UNKNOWN,dictionary:''};
+try{const saved=JSON.parse(localStorage.getItem('golosV5')||'null');if(saved)cfg={...cfg,...saved,characters:{...cfg.characters,...(saved.characters||{})},region:saved.region||DEFAULT_REGION}}catch{}
+let ort=null,ocr=null,dp=null,te=null,ve=null,vocoder=null,ttsCfg=null,indexer=null,dict=[],styles={},modelsReady=false,provider='wasm';
+let ttsLock=Promise.resolve(),ocrLock=Promise.resolve();
+function serialize(which,session,feeds){const p=which.then(()=>session.run(feeds));if(session===ocr)ocrLock=p.catch(()=>{});else ttsLock=p.catch(()=>{});return p}
+const runTTS=(session,feeds)=>serialize(ttsLock,session,feeds);
+const runOCR=(session,feeds)=>serialize(ocrLock,session,feeds);
+function save(){try{localStorage.setItem('golosV5',JSON.stringify(cfg))}catch{}}
+function status(s,kind=''){const el=$('status');el.textContent=s;el.className='status '+kind}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+async function fetchModel(url,label){
+  const cache=await caches.open('golos-v5-model-cache').catch(()=>null);
+  if(cache){const hit=await cache.match(url);if(hit)return await hit.arrayBuffer()}
+  const response=await fetch(url,{cache:'no-cache'});if(!response.ok)throw new Error(label+' — HTTP '+response.status);
+  if(!response.body){const b=await response.arrayBuffer();if(cache)await cache.put(url,new Response(b)).catch(()=>{});return b}
+  const reader=response.body.getReader(),parts=[];let total=0,received=0;
+  for(;;){const {done,value}=await reader.read();if(done)break;parts.push(value);received+=value.byteLength;total=Number(response.headers.get('content-length'))||0;if(total){$('progress').value=received/total}}
+  const blob=new Blob(parts);if(cache)await cache.put(url,new Response(blob)).catch(()=>{});return await blob.arrayBuffer();
+}
+const json=async(url,label)=>JSON.parse(new TextDecoder().decode(await fetchModel(url,label)));
+function parseYamlDict(yml){const out=[];let inDict=false;for(const line of yml.split(/\r?\n/)){if(/^\s*character_dict:/.test(line)){inDict=true;continue}if(!inDict)continue;const m=line.match(/^\s*-\s*(.*)$/);if(!m){if(out.length)break;continue}let c=m[1].trim();if(c.startsWith("'")&&c.endsWith("'"))c=c.slice(1,-1).replace(/''/g,"'");else if(c.startsWith('"')&&c.endsWith('"')){try{c=JSON.parse(c)}catch{c=c.slice(1,-1)}}out.push(c)}if(!out.length)throw new Error('Не удалось прочитать алфавит OCR');return out}
+async function createSession(url,label,ep){const buf=await fetchModel(url,label);return ort.InferenceSession.create(new Uint8Array(buf),{executionProviders:[ep]})}
+async function loadTTSOn(ep){
+  dp=await createSession(TTS+'onnx/duration_predictor.onnx','Прогноз длительности',ep);
+  te=await createSession(TTS+'onnx/text_encoder.onnx','Кодировщик текста',ep);
+  ve=await createSession(TTS+'onnx/vector_estimator.onnx','Генератор голоса',ep);
+  vocoder=await createSession(TTS+'onnx/vocoder.onnx','Аудиодекодер',ep);
+  styles={};for(const [id] of VOICES){const j=await json(TTS+'voice_styles/'+id+'.json','Тембр '+id);const tensor=x=>new ort.Tensor('float32',Float32Array.from(x.data.flat(Infinity)),x.dims);styles[id]={ttl:tensor(j.style_ttl),dp:tensor(j.style_dp)}}
+}
+async function loadModels(){
+ if(modelsReady)return; $('load').disabled=true;$('progress').classList.remove('hidden');$('progress').value=0;status('Подключение среды нейросетей…');
+ try{
+  ort=await import(ORT+'ort.webgpu.min.mjs');ort.env.wasm.wasmPaths=ORT;ort.env.wasm.numThreads=1;
+  try{await navigator.storage?.persist?.()}catch{}
+  dict=parseYamlDict(new TextDecoder().decode(await fetchModel(REC+'inference.yml','Словарь OCR')));
+  status('Загрузка OCR-модели…');ocr=await createSession(REC+'inference.onnx','Русское распознавание', 'wasm');
+  ttsCfg=await json(TTS+'onnx/tts.json','Конфигурация синтеза');
+  indexer=await json(TTS+'onnx/unicode_indexer.json','Алфавит синтеза');
+  let gpu=false;try{gpu=!!(navigator.gpu&&await navigator.gpu.requestAdapter())}catch{}
+  provider=gpu?'webgpu':'wasm';status('Загрузка нейроголосов ('+provider+')…');
+  try{await loadTTSOn(provider)}catch(e){if(provider!=='webgpu')throw e;provider='wasm';status('WebGPU не запустился. Переключаюсь на совместимый режим WASM…');dp=te=ve=vocoder=null;styles={};await loadTTSOn('wasm')}
+  modelsReady=true;$('progress').classList.add('hidden');$('load').textContent='Модели загружены ✓';$('load').disabled=true;$('backend').textContent=provider==='webgpu'?'GPU':'CPU';status('Готово. Модели загружены и сохранены в кэше браузера.');$('start').disabled=!cameraStream;
+  $('diagnostics').textContent='OCR: PP-OCRv5 East Slavic / WASM. TTS: Supertonic 3 / '+provider.toUpperCase()+'. 10 голосовых стилей загружены. OCR и TTS работают в раздельных очередях.';
+  const warm=await synth('Проверка русского голоса.',cfg.characters[NARRATOR].voice);$('current').textContent='Проверка голосов завершена.';
+ }catch(e){$('load').disabled=false;$('progress').classList.add('hidden');status('Не удалось загрузить модели: '+e.message+'. Проверьте интернет и нажмите кнопку ещё раз.','error');throw e}
+}
+$('load').onclick=()=>loadModels().catch(()=>{});
 
-/* ---------- загрузка моделей ---------- */
-async function file(url,name){
-  let store=null;try{store=await caches.open("gv-models-1");const hit=await store.match(url);if(hit)return await hit.arrayBuffer()}catch(e){}
-  const r=await fetch(url);if(!r.ok)throw new Error(name+": ошибка "+r.status);
-  const total=+r.headers.get("content-length")||0,rd=r.body.getReader(),parts=[];let got=0;
-  for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;say(name+": "+(got/1e6).toFixed(0)+" МБ");$("bar").value=total?got/total:0}
-  const blob=new Blob(parts);try{await store.put(url,new Response(blob))}catch(e){}
-  return blob.arrayBuffer();
-}
-const json=async(u,n)=>JSON.parse(new TextDecoder().decode(await file(u,n)));
-async function session(url,name){
-  const buf=await file(url,name);say("Запускаю: "+name);
-  try{return await ort.InferenceSession.create(new Uint8Array(buf),{executionProviders:[ep]})}
-  catch(e){if(ep!=="webgpu")throw e;ep="wasm";return ort.InferenceSession.create(new Uint8Array(await file(url,name)),{executionProviders:["wasm"]})}
-}
-function readDict(yml){
-  const out=[];let on=false;
-  for(const line of yml.split(/\r?\n/)){
-    if(/^\s*character_dict:/.test(line)){on=true;continue}
-    if(!on)continue;const m=line.match(/^\s*- (.*)$/);if(!m)break;let c=m[1];
-    if(c.length>1&&c[0]==="'")c=c.slice(1,-1).replace(/''/g,"'");else if(c.length>1&&c[0]==='"')c=JSON.parse(c);
-    out.push(c);
-  }
-  return out;
-}
-async function loadTTS(){
-  dp=await session(TTS+"onnx/duration_predictor.onnx","Ритм речи");
-  te=await session(TTS+"onnx/text_encoder.onnx","Текст");
-  ve=await session(TTS+"onnx/vector_estimator.onnx","Голос");
-  voc=await session(TTS+"onnx/vocoder.onnx","Звук");
-}
-$("load").onclick=async()=>{
-  $("load").disabled=true;$("bar").hidden=false;audio();
-  try{
-    ort=await import(ORT+"ort.webgpu.min.mjs");ort.env.wasm.wasmPaths=ORT;
-    try{if(navigator.gpu&&await navigator.gpu.requestAdapter())ep="webgpu"}catch(e){}
-    try{await navigator.storage.persist()}catch(e){}
-    dict=readDict(new TextDecoder().decode(await file(REC+"inference.yml","Словарь")));
-    ocr=await ort.InferenceSession.create(new Uint8Array(await file(REC+"inference.onnx","Распознавание")),{executionProviders:["wasm"]});
-    ttsCfg=await json(TTS+"onnx/tts.json","Настройки голоса");
-    indexer=await json(TTS+"onnx/unicode_indexer.json","Алфавит");
-    await loadTTS();
-    for(const[id]of VOICES){const j=await json(TTS+"voice_styles/"+id+".json","Тембр "+id);
-      const t=x=>new ort.Tensor("float32",Float32Array.from(x.data.flat(Infinity)),x.dims);styles[id]={ttl:t(j.style_ttl),dp:t(j.style_dp)}}
-    say("Прогреваю голос…");
-    const warm=()=>synth("Привет, это проверка голоса.",cfg.chars[NAR].voice);
-    try{await warm()}catch(e){if(ep!=="webgpu")throw e;ep="wasm";await loadTTS();await warm()}
-    ready=true;$("bar").hidden=true;$("load").textContent="Голоса загружены";enableGo();
-    say("Готово. Режим: "+(ep==="webgpu"?"видеочип (быстро)":"процессор (медленнее)")+".");
-  }catch(e){$("load").disabled=false;say("Не загрузилось: "+e.message+". Проверьте интернет и нажмите ещё раз.")}
-};
-
-/* ---------- синтез и звук ---------- */
-let ctx,out,source=null,gen=0,queue=[],pumping=false,last=null;const cache=new Map();
-function audio(){
-  if(!ctx){ctx=new AudioContext();const hp=ctx.createBiquadFilter();hp.type="highpass";hp.frequency.value=80;
-    const comp=ctx.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=3;out=ctx.createGain();hp.connect(comp).connect(out).connect(ctx.destination);out.input=hp}
-  ctx.resume();out.gain.value=cfg.vol;
-}
-const LAT={A:"А",B:"В",C:"С",E:"Е",H:"Н",K:"К",M:"М",O:"О",P:"Р",T:"Т",X:"Х",a:"а",c:"с",e:"е",o:"о",p:"р",x:"х",y:"у",k:"к"};
-function glyphs(t){   /* латинские двойники внутри русских слов */
-  if(!/[а-яё]/i.test(t))return t;
-  return t.replace(/\S+/g,w=>/[а-яё]/i.test(w)||/^[ABCEHKMOPTXaceopxyk.,!?…:-]+$/.test(w)?w.replace(/[A-Za-z]/g,c=>LAT[c]||c).replace(/(?<=[а-яё])0|0(?=[а-яё])/gi,"о"):w);
-}
-const YO={"еще":"ещё","ее":"её","мое":"моё","твое":"твоё","свое":"своё","идем":"идём","пойдем":"пойдём","начнем":"начнём","ждем":"ждём","берем":"берём","пошел":"пошёл","нашел":"нашёл","ушел":"ушёл","пришел":"пришёл","серьезно":"серьёзно","черт":"чёрт","счет":"счёт","вперед":"вперёд","полет":"полёт","ребенок":"ребёнок","самолет":"самолёт","зеленый":"зелёный","черный":"чёрный","теплый":"тёплый","объем":"объём","твердо":"твёрдо","надежный":"надёжный"};
-function num(n){
-  if(!n)return"ноль";
-  const u=" один два три четыре пять шесть семь восемь девять десять одиннадцать двенадцать тринадцать четырнадцать пятнадцать шестнадцать семнадцать восемнадцать девятнадцать".split(" ");
-  const d="  двадцать тридцать сорок пятьдесят шестьдесят семьдесят восемьдесят девяносто".split(" ");
-  const h=" сто двести триста четыреста пятьсот шестьсот семьсот восемьсот девятьсот".split(" ");
-  const tri=(x,fem)=>{const r=[h[x/100|0]];let y=x%100;if(y>19){r.push(d[y/10|0]);y%=10}r.push(fem&&y===1?"одна":fem&&y===2?"две":u[y]);return r.filter(Boolean).join(" ")};
-  const th=n/1000|0,a=th%10,b=th%100;
-  const word=b>10&&b<20?"тысяч":a===1?"тысяча":a>1&&a<5?"тысячи":"тысяч";
-  return[th?tri(th,true)+" "+word:"",tri(n%1000)].filter(Boolean).join(" ");
-}
-function fixRu(t){
-  t=t.replace(/(\d)[ ,](?=\d{3}(?!\d))/g,"$1")
-     .replace(/\$\s?(\d{1,6})(?!\d)/g,(_,n)=>num(+n)+" долларов")
-     .replace(/(?<!\d)\d{1,6}(?!\d)/g,n=>num(+n))
-     .replace(/([,.!?…:;])(?=[а-яё])/gi,"$1 ")
-     .replace(/(?<![а-яё])[а-яё]+(?![а-яё])/gi,w=>{const y=YO[w.toLowerCase()];return y?(w[0]===w[0].toLowerCase()?y:y[0].toUpperCase()+y.slice(1)):w})
-     .replace(/(?<![а-яё])([Вв])се(?= (кончено|равно|еще|ещё|в порядке|нормально|хорошо|понял|ясно))/g,"$1сё")
-     .replace(/(^|[.!?] )Все(?=[,.!])/g,"$1Всё");
-  return t;
-}
-function polish(w,sr){   /* убрать тишину, выровнять громкость, смягчить края */
-  let max=0;for(const x of w)max=Math.max(max,Math.abs(x));if(!max)return w;
-  let a=0,b=w.length-1;const th=max*.008;
-  while(a<b&&Math.abs(w[a])<th)a++;while(b>a&&Math.abs(w[b])<th)b--;
-  const o=w.slice(Math.max(0,a-(sr*.02|0)),Math.min(w.length,b+(sr*.15|0))),g=Math.min(3,.9/max),f=sr*.008;
-  for(let i=0;i<o.length;i++)o[i]*=g*Math.min(1,i/f,(o.length-1-i)/f);
-  return o;
-}
-function chunks(t){   /* реплика озвучивается целиком, делятся только очень длинные */
-  const out=[];for(const x of t.split(/(?<=[.!?…])\s+/)){if(out.length&&(out[out.length-1]+x).length<220)out[out.length-1]+=" "+x;else out.push(x)}
-  return out;
-}
+/* Голосовой синтез. Отдельная очередь ONNX не блокирует распознавание субтитров. */
+let audioContext=null,gain=null,filter=null,compressor=null,activeSource=null,ttsQueue=[],pumping=false,queueGeneration=0,lastSpoken=null,ttsCache=new Map();
+function unlockAudio(){if(!audioContext){audioContext=new AudioContext();filter=audioContext.createBiquadFilter();filter.type='highpass';filter.frequency.value=65;compressor=audioContext.createDynamicsCompressor();compressor.threshold.value=-19;compressor.ratio.value=3;gain=audioContext.createGain();filter.connect(compressor).connect(gain).connect(audioContext.destination)}audioContext.resume().catch(()=>{});gain.gain.value=cfg.volume}
+const YO={'еще':'ещё','ее':'её','мое':'моё','твое':'твоё','свое':'своё','идем':'идём','пойдем':'пойдём','начнем':'начнём','ждем':'ждём','берем':'берём','пошел':'пошёл','нашел':'нашёл','ушел':'ушёл','пришел':'пришёл','серьезно':'серьёзно','черт':'чёрт','счет':'счёт','вперед':'вперёд','полет':'полёт','ребенок':'ребёнок','самолет':'самолёт','зеленый':'зелёный','черный':'чёрный','теплый':'тёплый','объем':'объём','твердо':'твёрдо','надежный':'надёжный'};
+function textForSpeech(text){let t=String(text).normalize('NFKC').replace(/[\u0000-\u001f]/g,' ').replace(/\s+/g,' ').trim();for(const line of cfg.dictionary.split(/\r?\n/)){const i=line.indexOf('=');if(i>0){const from=line.slice(0,i).trim(),to=line.slice(i+1).trim();if(from&&to)t=t.split(from).join(to)}}t=t.replace(/([,.!?…:;])(?=[А-Яа-яЁё])/g,'$1 ').replace(/(?<![А-Яа-яЁё])[А-Яа-яЁё]+(?![А-Яа-яЁё])/g,w=>YO[w.toLowerCase()]||w);return t}
+function splitLong(text,max=180){const rest=[];let s=text.trim();while(s.length>max){let cut=-1;for(let i=max;i>=Math.floor(max*.55);i--){if(/[.!?…;,:]/.test(s[i])){cut=i+1;break}}if(cut<0){cut=s.lastIndexOf(' ',max);if(cut<Math.floor(max*.45))cut=max}rest.push(s.slice(0,cut).trim());s=s.slice(cut).trim()}if(s)rest.push(s);return rest}
 async function synth(text,voice,rush=0){
-  const speed=Math.min(1.45,cfg.speed+rush);
-  const k=[voice,speed,cfg.steps,text].join("|");if(cache.has(k))return cache.get(k);
-  let t=fixRu(text).normalize("NFKD").replace(/[«»"“”]/g,"").replace(/[—–]/g,"-").trim();if(!/[.!?,;:]$/.test(t))t+=".";
-  const ids=[];for(const ch of "<ru>"+t+"</ru>"){const id=indexer[ch.codePointAt(0)];if(id!=null&&id>=0)ids.push(BigInt(id))}
-  const T=ort.Tensor,n=ids.length,st=styles[voice],f=(d,s)=>new T("float32",d,s);
-  const tid=new T("int64",BigInt64Array.from(ids),[1,n]),tm=f(new Float32Array(n).fill(1),[1,1,n]);
-  const dur=(await run(dp,{text_ids:tid,style_dp:st.dp,text_mask:tm}))[dp.outputNames[0]].data[0]/speed+.3;   /* запас, чтобы не обрывались окончания */
-  const emb=(await run(te,{text_ids:tid,style_ttl:st.ttl,text_mask:tm}))[te.outputNames[0]];
-  const sr=ttsCfg.ae.sample_rate,ccf=ttsCfg.ttl.chunk_compress_factor,dim=ttsCfg.ttl.latent_dim*ccf;
-  const len=Math.floor(dur*sr),L=Math.ceil(len/(ttsCfg.ae.base_chunk_size*ccf));
-  let x=new Float32Array(dim*L).map(()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random()));
-  const lm=f(new Float32Array(L).fill(1),[1,1,L]);
-  for(let s=0;s<cfg.steps;s++)x=(await run(ve,{noisy_latent:f(x,[1,dim,L]),text_emb:emb,style_ttl:st.ttl,text_mask:tm,latent_mask:lm,current_step:f(Float32Array.of(s),[1]),total_step:f(Float32Array.of(cfg.steps),[1])}))[ve.outputNames[0]].data;
-  const wav=polish((await run(voc,{latent:f(x,[1,dim,L])}))[voc.outputNames[0]].data.slice(0,len),sr);
-  const res={wav,sr};cache.set(k,res);if(cache.size>60)cache.delete(cache.keys().next().value);return res;
+ const clean=textForSpeech(text);if(!clean)return {wav:new Float32Array(0),sr:24000};const speed=clamp(cfg.speed+rush,.85,1.4),key=[voice,speed,cfg.steps,clean].join('|');if(ttsCache.has(key))return ttsCache.get(key);
+ const ids=[];for(const ch of '<ru>'+clean+'</ru>'){const id=indexer[ch.codePointAt(0)];if(id!==undefined&&id!==null&&id>=0)ids.push(BigInt(id))}if(!ids.length)throw new Error('Нет поддерживаемых символов для озвучивания');
+ const T=ort.Tensor,n=ids.length,st=styles[voice]||styles.M2,f=(data,dims)=>new T('float32',data,dims),tid=new T('int64',BigInt64Array.from(ids),[1,n]),mask=f(new Float32Array(n).fill(1),[1,1,n]);
+ const durResult=await runTTS(dp,{text_ids:tid,style_dp:st.dp,text_mask:mask});const dur=Number(durResult[dp.outputNames[0]].data[0])/speed+.38;
+ const emb=(await runTTS(te,{text_ids:tid,style_ttl:st.ttl,text_mask:mask}))[te.outputNames[0]];
+ const sr=ttsCfg.ae.sample_rate,ccf=ttsCfg.ttl.chunk_compress_factor,dim=ttsCfg.ttl.latent_dim*ccf,len=Math.max(1,Math.floor(dur*sr)),L=Math.ceil(len/(ttsCfg.ae.base_chunk_size*ccf));
+ let x=new Float32Array(dim*L);for(let i=0;i<x.length;i++){const u=Math.max(1e-8,Math.random());x[i]=Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*Math.random())}
+ const lm=f(new Float32Array(L).fill(1),[1,1,L]);for(let step=0;step<cfg.steps;step++){const out=await runTTS(ve,{noisy_latent:f(x,[1,dim,L]),text_emb:emb,style_ttl:st.ttl,text_mask:mask,latent_mask:lm,current_step:f(Float32Array.of(step),[1]),total_step:f(Float32Array.of(cfg.steps),[1])});x=out[ve.outputNames[0]].data}
+ let wav=(await runTTS(vocoder,{latent:f(x,[1,dim,L])}))[vocoder.outputNames[0]].data.slice(0,len);let peak=0;for(const v of wav)peak=Math.max(peak,Math.abs(v));if(peak>0){const scale=Math.min(2,.88/peak),fade=Math.max(1,Math.floor(sr*.008));for(let i=0;i<wav.length;i++)wav[i]*=scale*Math.min(1,i/fade,(wav.length-1-i)/fade)}
+ const result={wav,sr};ttsCache.set(key,result);if(ttsCache.size>40)ttsCache.delete(ttsCache.keys().next().value);return result
 }
-const play=({wav,sr})=>new Promise(done=>{const b=ctx.createBuffer(1,wav.length,sr);b.copyToChannel(wav,0);source=ctx.createBufferSource();source.buffer=b;source.connect(out.input);source.onended=done;source.start()});
-function speak(text,name,force,info,front){
-  const c=cfg.chars[name];if(!c||(c.mute&&!force))return;
-  if(!ready){say("Сначала загрузите нейроголоса.");return}
-  audio();const it={text,voice:c.voice,info};
-  front?queue.unshift(it):queue.push(it);
-  while(queue.length>12)queue.shift();
-  if(pumping&&queue[0]===it)prepare(it);
-  count();pump();
-}
-const count=()=>$("qn").textContent=queue.length?"Ждут очереди: "+queue.length:"";
-function prepare(it){   /* вся реплика синтезируется до начала воспроизведения: без пауз внутри фразы */
-  if(!it.wavs){const rush=Math.min(.3,queue.length*.1);   /* при отставании говорим чуть быстрее */
-    it.wavs=(async()=>{const r=[];for(const part of chunks(it.text))r.push(await synth(part,it.voice,rush));return r})();it.wavs.catch(()=>{})}
-  return it.wavs;
-}
-async function pump(){
-  if(pumping)return;pumping=true;
-  while(queue.length){const it=queue.shift(),g=gen;count();
-    try{const wavs=await prepare(it);if(g!==gen)continue;
-      if(it.info)$("lat").textContent="От кадра до голоса: "+((performance.now()-it.info.t0)/1000).toFixed(1)+" с, из них чтение "+(it.info.ocr/1000).toFixed(1)+" с";
-      for(let i=0;i<wavs.length&&g===gen;i++){const done=play(wavs[i]);if(queue[0])prepare(queue[0]);await done}
-      await sleep(90);
-    }catch(e){say("Ошибка голоса: "+e.message+". Уменьшите «Качество голоса» или перезагрузите страницу.")}
-  }
-  pumping=false;
-}
-function hush(){gen++;queue=[];try{source?.stop()}catch(e){}count()}
+function playAudio(audio){return new Promise(resolve=>{if(!audio.wav.length){resolve();return}unlockAudio();const buffer=audioContext.createBuffer(1,audio.wav.length,audio.sr);buffer.copyToChannel(audio.wav,0);const src=audioContext.createBufferSource();activeSource=src;src.buffer=buffer;src.connect(filter);let finished=false;const done=()=>{if(finished)return;finished=true;if(activeSource===src)activeSource=null;resolve()};src.onended=done;src.start()})}
+function queueCount(){ $('queueCount').textContent=ttsQueue.length+(pumping?1:0);if(ttsQueue.length>8)status('Очередь озвучивания растёт ('+ttsQueue.length+'). Реплики сохранены, ничего не удаляется.','warn')}
+function enqueue(item){const key=normalize(item.text);const duplicate=ttsQueue.some(q=>q.key===key&&q.speaker===item.speaker);if(duplicate)return;ttsQueue.push({...item,key});queueCount();if(ttsQueue.length>40)$('diagnostics').textContent='В очереди '+ttsQueue.length+' реплик. Озвучивание отстаёт от появления субтитров; очередь не очищается автоматически.';pumpSpeech()}
+async function pumpSpeech(){if(pumping)return;pumping=true;const generation=queueGeneration;while(ttsQueue.length){const item=ttsQueue.shift();queueCount();if(generation!==queueGeneration)break;try{$('who').textContent=item.speaker.toUpperCase();$('current').textContent=item.text;lastSpoken=item;const chunks=splitLong(item.text);for(let i=0;i<chunks.length;i++){if(generation!==queueGeneration)break;const wav=await synth(chunks[i],item.voice);if(generation!==queueGeneration)break;const next=playAudio(wav);if(ttsQueue.length&&i===chunks.length-1){}await next}}catch(e){status('Ошибка синтеза: '+e.message+'. Реплика сохранена в истории, нажмите на неё для повтора.','error')}await new Promise(r=>setTimeout(r,80))}pumping=false;queueCount()}
+function cancelSpeech(){queueGeneration++;ttsQueue=[];try{activeSource?.stop()}catch{}queueCount()}
+function voiceFor(name){let c=cfg.characters[name];if(!c){const female=/люси|жен|девуш|мам|сестр|николь|^[^ ]+[ая]$/i.test(name);const used=Object.values(cfg.characters).map(x=>x.voice);const pool=VOICES.filter(x=>x[0][0]===(female?'F':'M')).map(x=>x[0]);const voice=pool.find(x=>!used.includes(x))||pool[Object.keys(cfg.characters).length%pool.length];cfg.characters[name]={voice,mute:false};save();renderCharacters();c=cfg.characters[name]}return c.voice||'M2'}
+function addHistory(speaker,text,voice){const b=document.createElement('button');b.textContent=speaker+': '+text;b.onclick=()=>enqueue({speaker,text,voice});$('history').prepend(b);while($('history').children.length>40)$('history').lastChild.remove()}
+function sayCaption(speaker,text){const voice=voiceFor(speaker);const c=cfg.characters[speaker];if(c?.mute)return;addHistory(speaker,text,voice);enqueue({speaker,text,voice});$('who').textContent=speaker.toUpperCase();$('current').textContent=text;lastSpoken={speaker,text,voice}}
 
-/* ---------- поиск строк на кадре ---------- */
-/*SEG*/function segment(d,W,H){   /* на ярком фоне повышаем порог яркости букв */
-  let r=[];for(const th of[140,170,195]){r=segAt(d,W,H,th);if(r.length&&!r.some(b=>b.bottom-b.top>W*.045))break}return r;
+/* OCR preprocessing / detection: isolate text rows inside the manually selected subtitle rectangle. */
+const scanCanvas=document.createElement('canvas'),scanCtx=scanCanvas.getContext('2d',{willReadFrequently:true});
+const lineCanvas=document.createElement('canvas'),lineCtx=lineCanvas.getContext('2d',{willReadFrequently:true});
+function detectRows(imageData,W,H){
+ const d=imageData.data,lum=new Uint8Array(W*H),white=new Uint8Array(W*H);
+ for(let i=0;i<W*H;i++){const r=d[i*4],g=d[i*4+1],b=d[i*4+2],hi=Math.max(r,g,b),lo=Math.min(r,g,b);lum[i]=Math.round(r*.299+g*.587+b*.114);white[i]=(lo>115&&hi-lo<125&&lum[i]>145)?1:0}
+ let selected=[];
+ for(const threshold of [2,3,4,5]){const rows=new Int32Array(H);for(let y=1;y<H-1;y++){let n=0;for(let x=1;x<W-1;x++)n+=white[y*W+x];rows[y]=n}const min=Math.max(2,Math.floor(W*.0025));let bands=[],start=-1,last=-1;for(let y=0;y<H;y++){if(rows[y]>=min){if(start<0)start=y;last=y}else if(start>=0&&y-last>3){if(last-start>=3&&last-start<H*.5)bands.push([start,last+1]);start=-1}}if(start>=0&&last-start>=3)bands.push([start,last+1]);if(bands.length){selected=bands;break}}
+ const results=[];
+ for(const [top,bottom] of selected){const counts=new Int32Array(W);for(let y=top;y<bottom;y++)for(let x=0;x<W;x++)if(white[y*W+x])counts[x]++;const xs=[];for(let x=0;x<W;x++)if(counts[x]>0)xs.push(x);if(!xs.length)continue;
+  const h=bottom-top,gapLimit=Math.max(8,Math.round(h*1.25));let start=xs[0],last=xs[0],segments=[];for(let i=1;i<=xs.length;i++){if(i===xs.length||xs[i]-last>gapLimit){segments.push([start,last]);if(i<xs.length)start=xs[i]}if(i<xs.length)last=xs[i]}
+  for(const [left0,right0] of segments){if(right0-left0+1<h*1.15)continue;const pad=Math.max(3,Math.round(h*.25)),left=Math.max(0,left0-pad),right=Math.min(W-1,right0+pad),y=Math.max(0,top-pad),b=Math.min(H,bottom+pad);results.push({x:left,y,w:right-left+1,h:b-y})}
+ }
+ return results.sort((a,b)=>a.y-b.y||a.x-b.x).slice(0,10)
 }
-function segAt(d,W,H,th){
-  const lum=new Float32Array(W*H);for(let i=0;i<W*H;i++)lum[i]=d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11;
-  const mask=new Uint8Array(W*H),rows=new Int32Array(H),R=4;
-  for(let y=R;y<H-R;y++)for(let x=R;x<W-R;x++){const i=y*W+x,l=lum[i];if(l<th)continue;
-    if(Math.min(lum[i-R],lum[i+R],lum[i-R*W],lum[i+R*W])<l-60){mask[i]=1;rows[y]++}}
-  const bands=[];let a=-1,gap=0;
-  for(let y=0;y<=H;y++){const on=y<H&&rows[y]>Math.max(3,W*.008);
-    if(on){if(a<0)a=y;gap=0}else if(a>=0&&(++gap>2||y===H)){const b=y-gap;if(b-a>=9&&b-a<H*.6)bands.push([a,b+1]);a=-1;gap=0}}
-  return bands.map(([y0,y1])=>{
-    const h=y1-y0,cols=[];for(let x=0;x<W;x++){for(let y=y0;y<y1;y++)if(mask[y*W+x]){cols.push(x);break}}
-    let best=[0,0],s=cols[0];for(let i=1;i<=cols.length;i++)if(i===cols.length||cols[i]-cols[i-1]>h*1.6){if(cols[i-1]-s>best[1]-best[0])best=[s,cols[i-1]];s=cols[i]}
-    const p=Math.round(h*.3),x0=Math.max(0,best[0]-p);return{x:x0,y:Math.max(0,y0-p),w:Math.min(W,best[1]+p)-x0,h:Math.min(H,y1+p)-Math.max(0,y0-p),top:y0,bottom:y1};
-  }).filter(r=>r.w>r.h*1.2).slice(-5);
-}/*ENDSEG*/
+async function recognizeLine(src,r){const w=Math.max(160,Math.min(3200,Math.round(48*r.w/r.h)));lineCanvas.width=w;lineCanvas.height=48;lineCtx.fillStyle='rgb(0,0,0)';lineCtx.fillRect(0,0,w,48);lineCtx.imageSmoothingEnabled=true;lineCtx.imageSmoothingQuality='high';lineCtx.drawImage(src,r.x,r.y,r.w,r.h,0,0,w,48);const pixels=lineCtx.getImageData(0,0,w,48).data,n=w*48,input=new Float32Array(n*3);for(let i=0;i<n;i++){input[i]=pixels[i*4+2]/127.5-1;input[n+i]=pixels[i*4+1]/127.5-1;input[2*n+i]=pixels[i*4]/127.5-1}
+ const result=(await runOCR(ocr,{[ocr.inputNames[0]]:new ort.Tensor('float32',input,[1,3,48,w])}))[ocr.outputNames[0]],T=result.dims[1],C=result.dims[2];let text='',prev=0,sum=0,count=0;for(let t=0;t<T;t++){let best=0,max=-Infinity;for(let j=0;j<C;j++){const v=result.data[t*C+j];if(v>max){max=v;best=j}}if(best!==0&&best!==prev){text+=best<=dict.length?dict[best-1]:' ';sum+=max;count++}prev=best}return{text:text.replace(/\s+/g,' ').trim(),confidence:count?sum/count:0,...r}}
+function mergeLineRows(lines){
+ const groups=[];
+ for(const line of lines){
+  let g=groups[groups.length-1];
+  if(g){const prev=g.lines[g.lines.length-1],gap=line.y-(prev.y+prev.h),height=Math.max(line.h,prev.h),c1=line.x+line.w/2,c2=prev.x+prev.w/2,nearX=Math.abs(c1-c2)<Math.max(line.w,prev.w)*.7;
+   if(gap<=Math.max(8,height*1.8)&&nearX){g.lines.push(line);continue}}
+  groups.push({lines:[line]})
+ }
+ return groups.map(g=>({text:g.lines.map(x=>x.text).filter(Boolean).join(' ').replace(/\s+/g,' ').trim(),confidence:g.lines.reduce((a,x)=>a+x.confidence,0)/g.lines.length})).filter(x=>x.text)
+}
+const KNOWN={ 'люсия':'Люсия','лусия':'Люсия','lucia':'Люсия','джейсон':'Джейсон','jason':'Джейсон' };
+function canonicalSpeaker(s){const k=s.trim().toLowerCase().replace(/ё/g,'е');return KNOWN[k]||s.trim().replace(/\s+/g,' ').replace(/\b\p{L}/gu,x=>x.toUpperCase())}
+function parseLines(lines){
+ const groups=mergeLineRows(lines),talk=[],hints=[];let pendingName=null;
+ for(const group of groups){let raw=group.text.replace(/^[\s|•·]+|[\s|•·]+$/g,'').trim();if(raw.length<2)continue;
+  const m=raw.match(/^([^:：\[\]]{2,34})\s*[:：]\s*(.*)$/);
+  if(m){const name=canonicalSpeaker(m[1]),text=m[2].trim();if(text)talk.push({speaker:name,text,confidence:group.confidence});else pendingName=name;continue}
+  const alone=raw.match(/^(Люсия|Лусия|Джейсон|Jason|Lucia)$/i);
+  if(alone){pendingName=canonicalSpeaker(raw);continue}
+  if(pendingName){talk.push({speaker:pendingName,text:raw,confidence:group.confidence});pendingName=null;continue}
+  if(cfg.readHints){hints.push({speaker:NARRATOR,text:raw,confidence:group.confidence});continue}
+  let speaker=cfg.fallback;
+  if(speaker==='Последний говорящий'||(cfg.rememberSpeaker&&speaker===UNKNOWN&&lastSpeaker))speaker=lastSpeaker||UNKNOWN;
+  if(speaker==='Не озвучивать')continue;
+  talk.push({speaker:speaker===NARRATOR?NARRATOR:UNKNOWN,text:raw,confidence:group.confidence});
+ }
+ return talk.concat(hints).filter(x=>x.text&&normalize(x.text).length>2).map(x=>({...x,text:x.text.replace(/\[[^\]]*\]/g,'').replace(/\s+/g,' ').trim()}));
+}
+async function readFrame(source,videoW,videoH,region){const sx=Math.round(region.x*videoW),sy=Math.round(region.y*videoH),sw=Math.max(1,Math.round(region.w*videoW)),sh=Math.max(1,Math.round(region.h*videoH)),scale=Math.min(2.5,1600/sw);scanCanvas.width=Math.max(1,Math.round(sw*scale));scanCanvas.height=Math.max(1,Math.round(sh*scale));scanCtx.drawImage(source,sx,sy,sw,sh,0,0,scanCanvas.width,scanCanvas.height);const rows=detectRows(scanCtx.getImageData(0,0,scanCanvas.width,scanCanvas.height),scanCanvas.width,scanCanvas.height);const recognized=[];for(const r of rows){const cx=(r.x+r.w/2)/scanCanvas.width,cy=(r.y+r.h/2)/scanCanvas.height;if(cx<.14||cx>.86||cy<.18||cy>.9)continue;const line=await recognizeLine(scanCanvas,r);if(line.confidence>=cfg.confidence/100&&line.text.length>=2&&/[А-Яа-яЁё]/.test(line.text))recognized.push(line)}return{talk:parseLines(recognized),raw:recognized.map(x=>x.text).join(' | '),lines:recognized}}
+function normalize(text){return (text||'').toLowerCase().replace(/ё/g,'е').replace(/[^\p{L}\p{N}]/gu,'')}
+function similarity(a,b){a=normalize(a);b=normalize(b);if(!a||!b)return 0;if(a===b)return 1;if(Math.min(a.length,b.length)<5)return 0;let prev=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const cur=[i];for(let j=1;j<=b.length;j++)cur[j]=Math.min(cur[j-1]+1,prev[j]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));prev=cur}return 1-prev[b.length]/Math.max(a.length,b.length)}
+let candidateMap=new Map(),recentSpoken=[],lastSpeaker=null,lastManualText='',running=false,frameNumber=0,cameraStream=null,wakeLock=null,loopToken=0;
+function sameCaption(a,b){const x=normalize(a),y=normalize(b);if(x===y)return true;if(Math.min(x.length,y.length)>=9&&Math.abs(x.length-y.length)<=Math.max(8,Math.max(x.length,y.length)*.2))return similarity(x,y)>.91;return false}
+function updateCaption(item,now){
+ const speaker=item.speaker||UNKNOWN,key=speaker.toLowerCase(),text=item.text.trim();let state=candidateMap.get(key);
+ if(!state){state={speaker,text,stableText:text,stableCount:1,seen:1,first:now,last:now,stableSince:now,confidence:item.confidence||0,committed:false};candidateMap.set(key,state);return}
+ const previous=normalize(state.text),incoming=normalize(text);
+ if(sameCaption(state.text,text)||incoming.startsWith(previous)&&incoming.length>previous.length){
+  state.seen++;state.last=now;state.confidence=Math.max(state.confidence,item.confidence||0);
+  if(incoming!==normalize(state.stableText)){
+   if(incoming.length>=normalize(state.text).length)state.text=text;
+   state.stableText=state.text;state.stableCount=1;state.stableSince=now;
+  }else{state.stableCount++;state.last=now;if(text.length>state.text.length)state.text=text}
+ }else{
+  if(!state.committed&&state.seen>=2&&state.stableCount>=2)commitCaption(state);
+  candidateMap.set(key,{speaker,text,stableText:text,stableCount:1,seen:1,first:now,last:now,stableSince:now,confidence:item.confidence||0,committed:false});return
+ }
+ const ended=/[.!?…][»”"]?$/.test(state.text),stableFor=now-(state.stableSince||state.first);
+ if(!state.committed&&state.stableCount>=2&&(ended||stableFor>=550))commitCaption(state);
+ if(!state.committed&&state.stableCount>=1&&state.confidence>.985&&ended)commitCaption(state)
+}
+function commitCaption(state){if(state.committed)return;const text=state.text.trim();if(normalize(text).length<3)return;const now=Date.now();recentSpoken=recentSpoken.filter(x=>now-x.at<30000);if(recentSpoken.some(x=>x.speaker===state.speaker&&sameCaption(x.text,text))){state.committed=true;return}state.committed=true;state.lastCommitted=now;recentSpoken.push({speaker:state.speaker,text,at:now});lastSpeaker=state.speaker;sayCaption(state.speaker,text)}
+function processFrame(result){const now=Date.now();$('recognition').textContent=result.raw?'OCR: '+result.raw:'OCR: текст в выбранной области не найден';$('frameCount').textContent=String(++frameNumber);const seen=new Set();for(const item of result.talk){const key=(item.speaker||UNKNOWN).toLowerCase();seen.add(key);updateCaption(item,now)}for(const [key,state] of [...candidateMap]){if(!seen.has(key)&&now-state.last>850){if(!state.committed&&state.seen>=2&&state.stableCount>=2)commitCaption(state);if(now-state.last>2500)candidateMap.delete(key)}}queueCount()}
 
-/* ---------- распознавание ---------- */
-const line=document.createElement("canvas"),lg=line.getContext("2d",{willReadFrequently:true});
-async function readLine(src,r){
-  const W=Math.min(2560,Math.max(48,Math.round(48*r.w/r.h)));line.width=W;line.height=48;lg.drawImage(src,r.x,r.y,r.w,r.h,0,0,W,48);
-  const d=lg.getImageData(0,0,W,48).data,n=W*48,inp=new Float32Array(n*3);
-  for(let i=0;i<n;i++)for(let c=0;c<3;c++)inp[c*n+i]=d[i*4+2-c]/127.5-1;
-  const o=(await run(ocr,{[ocr.inputNames[0]]:new ort.Tensor("float32",inp,[1,3,48,W])}))[ocr.outputNames[0]],T=o.dims[1],C=o.dims[2];
-  let text="",prev=0,sum=0,cnt=0;
-  for(let t=0;t<T;t++){let k=0,m=o.data[t*C];for(let j=1;j<C;j++){const v=o.data[t*C+j];if(v>m){m=v;k=j}}
-    if(k&&k!==prev){text+=k<=dict.length?dict[k-1]:" ";sum+=m;cnt++}prev=k}
-  return{text:glyphs(text.trim()),conf:cnt?sum/cnt:0,...r};
-}
-const big=document.createElement("canvas"),bg=big.getContext("2d",{willReadFrequently:true});
-async function readImage(src,sw,sh,reg){
-  const w=reg.w*sw,h=reg.h*sh,k=Math.min(2,1280/w);big.width=Math.round(w*k);big.height=Math.round(h*k);
-  bg.drawImage(src,reg.x*sw,reg.y*sh,w,h,0,0,big.width,big.height);
-  const res=[];for(const r of segment(bg.getImageData(0,0,big.width,big.height).data,big.width,big.height)){const l=await readLine(big,r);if(l.conf>.45&&l.text.length>1)res.push(l)}
-  const found=parse(res);found.raw=res.map(l=>l.text).join(" | ");return found;
-}
-function parse(lines){
-  const talk=[],hint=[];let cur=null;
-  for(const l of lines){
-    const m=l.text.match(/^([^:\[\]]{2,40}):\s*(.*)$/),cy=l.y+l.h/2,cw=l.w/l.text.length;
-    if(m&&l.conf>.6){cur={name:m[1].trim(),text:m[2],cy,cw,conf:l.conf,n:1};talk.push(cur);continue}
-    const gap=cur?(cy-cur.cy)/cur.cw:99,open=cur&&!/[.!?…][»"]?$/.test(cur.text);   /* незаконченная фраза продолжается */
-    if(cur&&cur.n<4&&((open&&gap<5)||(cw>cur.cw*.83&&gap<3.4))){cur.text=(cur.text+" "+l.text).trim();cur.cy=cy;cur.n++;cur.conf=Math.min(cur.conf,l.conf)}
-    else{if(l.conf>.6)hint.push(l.text);cur=null}
-  }
-  talk.forEach(t=>t.text=t.text.replace(/\[[^\]]*\]/g,"").trim());
-  return{talk,hint:hint.join(" ")};
-}
+/* Персонажи и настройки */
+function renderCharacters(){const root=$('characters');root.replaceChildren();for(const [name,cfgChar] of Object.entries(cfg.characters)){const div=document.createElement('div');div.className='character';const title=document.createElement('b');title.textContent=name;const controls=document.createElement('div');controls.className='controls';const select=document.createElement('select');for(const [id,label] of VOICES)select.add(new Option(label,id));select.value=cfgChar.voice||'M2';select.onchange=()=>{cfgChar.voice=select.value;save()};const test=document.createElement('button');test.className='small';test.textContent='Тест';test.onclick=()=>enqueue({speaker:name,text:'Привет. Проверка моего голоса.',voice:cfgChar.voice||'M2'});const mute=document.createElement('button');mute.className='small';mute.textContent=cfgChar.mute?'Включить':'Без звука';mute.onclick=()=>{cfgChar.mute=!cfgChar.mute;save();renderCharacters()};controls.append(select,test,mute);div.append(title,controls);root.append(div)}}
+renderCharacters();
+$('addCharacter').onclick=()=>{const name=prompt('Имя персонажа из субтитров');if(!name||!name.trim())return;const key=name.trim();if(cfg.characters[key])return;voiceFor(key);renderCharacters();save()};
+$('fallback').value=cfg.fallback;$('fallback').onchange=()=>{cfg.fallback=$('fallback').value;save()};
+$('volume').value=cfg.volume;$('speed').value=cfg.speed;$('steps').value=cfg.steps;$('confidence').value=cfg.confidence;$('readHints').checked=cfg.readHints;$('rememberSpeaker').checked=cfg.rememberSpeaker;$('dictionary').value=cfg.dictionary;
+function bindRange(id,key,display,format){$(id).oninput=()=>{cfg[key]=Number($(id).value);$(display).textContent=format(cfg[key]);save();if(key==='volume'&&gain)gain.gain.value=cfg.volume}}
+bindRange('volume','volume','volumeValue',v=>Math.round(v*100)+'%');bindRange('speed','speed','speedValue',v=>v.toFixed(2)+'×');bindRange('steps','steps','stepsValue',v=>v+' шагов');bindRange('confidence','confidence','confidenceValue',v=>v+'%');$('volumeValue').textContent=Math.round(cfg.volume*100)+'%';$('speedValue').textContent=cfg.speed.toFixed(2)+'×';$('stepsValue').textContent=cfg.steps+' шагов';$('confidenceValue').textContent=cfg.confidence+'%';
+$('readHints').onchange=()=>{cfg.readHints=$('readHints').checked;save()};$('rememberSpeaker').onchange=()=>{cfg.rememberSpeaker=$('rememberSpeaker').checked;save()};$('dictionary').oninput=()=>{cfg.dictionary=$('dictionary').value;save()};
 
-/* ---------- герои ---------- */
-function ensure(name){
-  const k=name.toLowerCase();for(const n in cfg.chars)if(sim(n.toLowerCase(),k)>.8)return n;
-  const female=/жен|девуш|мам|бабуш|сестр|николь/.test(k)||/[ая]$/.test(k.split(" ")[0]);
-  const pool=VOICES.filter(v=>v[0][0]===(female?"F":"M")).map(v=>v[0]),used=Object.values(cfg.chars).map(c=>c.voice);
-  const count=v=>used.filter(u=>u===v).length;
-  cfg.chars[name]={voice:pool.sort((a,b)=>count(a)-count(b))[0],mute:false};save();render();return name;
-}
-function render(){
-  const box=$("chars");box.textContent="";
-  for(const[name,c]of Object.entries(cfg.chars)){
-    const d=document.createElement("div");d.className="ch";const b=document.createElement("b");b.textContent=name;
-    const row=document.createElement("div");row.className="row";
-    const s=document.createElement("select");for(const[id,t]of VOICES)s.add(new Option(t,id));s.value=c.voice;s.onchange=()=>{c.voice=s.value;save()};
-    const btn=(t,fn)=>{const x=document.createElement("button");x.textContent=t;x.onclick=fn;return x};
-    row.append(s,btn("Слушать",()=>{hush();speak("Привет. Вот так звучит мой голос.",name,true)}),btn(c.mute?"Включить":"Молчать",()=>{c.mute=!c.mute;save();render()}));
-    if(name!==NAR)row.append(btn("Удалить",()=>{delete cfg.chars[name];save();render()}));
-    d.append(b,row);box.append(d);
-  }
-}
+/* Camera selection and capture. */
+const stage=$('stage'),video=$('video'),box=$('box');function drawRegion(){Object.assign(box.style,{left:cfg.region.x*100+'%',top:cfg.region.y*100+'%',width:cfg.region.w*100+'%',height:cfg.region.h*100+'%'})}
+function fitStage(){if(video.videoWidth&&video.videoHeight){stage.style.aspectRatio=video.videoWidth+'/'+video.videoHeight;drawRegion()}}
+video.addEventListener('loadedmetadata',fitStage);let drag=null;
+function normPoint(e){const r=stage.getBoundingClientRect();return{x:clamp((e.clientX-r.left)/r.width,0,1),y:clamp((e.clientY-r.top)/r.height,0,1)}}
+stage.addEventListener('pointerdown',e=>{drag=normPoint(e);stage.setPointerCapture(e.pointerId)});stage.addEventListener('pointermove',e=>{if(!drag)return;const p=normPoint(e);cfg.region={x:Math.min(drag.x,p.x),y:Math.min(drag.y,p.y),w:Math.abs(p.x-drag.x),h:Math.abs(p.y-drag.y)};drawRegion()});stage.addEventListener('pointerup',()=>{drag=null;if(cfg.region.w<.04||cfg.region.h<.035)cfg.region={...DEFAULT_REGION};drawRegion();save()});$('resetRegion').onclick=()=>{cfg.region={...DEFAULT_REGION};drawRegion();save()};drawRegion();
+$('camera').onclick=async()=>{unlockAudio();try{cameraStream?.getTracks().forEach(t=>t.stop());cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false});video.srcObject=cameraStream;await video.play();fitStage();$('cameraInfo').textContent='Камера включена • выделите область субтитров';$('start').disabled=!modelsReady;$('stop').disabled=true;const track=cameraStream.getVideoTracks()[0],caps=track.getCapabilities?.()||{};const root=$('cameraControls');root.replaceChildren();for(const [key,label] of [['zoom','Приближение'],['exposureCompensation','Экспозиция']]){const cap=caps[key];if(!cap||cap.max<=cap.min)continue;const l=document.createElement('label');l.className='field';l.textContent=label;const input=document.createElement('input');input.type='range';input.min=cap.min;input.max=cap.max;input.step=cap.step||.1;input.value=track.getSettings()[key]??cap.min;input.oninput=()=>track.applyConstraints({advanced:[{[key]:Number(input.value)}]}).catch(()=>{});l.append(input);root.append(l)}status('Камера включена. Выделите только субтитры, затем нажмите «Начать озвучивание».')}catch(e){status('Камера недоступна: '+e.message+'. Откройте HTTPS-сайт и разрешите доступ к камере в Chrome.','error')}};
+function stopReading(){running=false;loopToken++;$('start').disabled=!modelsReady||!cameraStream;$('stop').disabled=true;$('start').textContent='Начать озвучивание';try{wakeLock?.release()}catch{}wakeLock=null;status('Распознавание остановлено. Очередь озвучивания продолжает воспроизводиться.')}
+$('start').onclick=async()=>{if(!modelsReady){status('Сначала загрузите модели и голоса.','warn');return}if(!cameraStream){status('Сначала включите камеру.','warn');return}if(running)return;unlockAudio();await audioContext?.resume();running=true;frameNumber=0;const token=++loopToken;$('start').disabled=true;$('stop').disabled=false;$('start').textContent='Распознавание запущено';status('Распознаю субтитры. Не сворачивайте браузер.');try{wakeLock=await navigator.wakeLock?.request('screen')}catch{}scanLoop(token);};
+$('stop').onclick=stopReading;
+async function scanLoop(token){let errors=0;while(running&&token===loopToken){const started=performance.now();try{if(!document.hidden&&video.readyState>=2){const result=await readFrame(video,video.videoWidth,video.videoHeight,cfg.region);if(running&&token===loopToken)processFrame(result);errors=0}}catch(e){errors++;status('Ошибка распознавания: '+e.message,'error');if(errors>=5){stopReading();break}}const elapsed=performance.now()-started;await new Promise(r=>setTimeout(r,Math.max(140,320-elapsed)))}}
+document.addEventListener('visibilitychange',async()=>{if(document.hidden&&running){status('Вкладка свернута. Некоторые браузеры приостанавливают камеру и OCR. Вернитесь на страницу.','warn')}else if(!document.hidden&&running){try{await video.play();await audioContext?.resume();wakeLock=await navigator.wakeLock?.request('screen')}catch{}}});
+$('repeat').onclick=()=>{if(lastSpoken)enqueue(lastSpoken)};$('skip').onclick=()=>{try{activeSource?.stop()}catch{}};
 
-/* ---------- логика реплик ---------- */
-function sim(a,b){
-  const n=s=>s.toLowerCase().replace(/[^\p{L}\p{N}]/gu,"");a=n(a);b=n(b);if(!a||!b)return 0;
-  let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}
-  return 1-p[b.length]/Math.max(a.length,b.length);
-}
-let pending=[],spoken=[];
-const norm=t=>t.toLowerCase().replace(/ё/g,"е").replace(/[^\p{L}\p{N}]/gu,"");
-function match(a,b){const x=norm(a),y=norm(b),n=Math.min(x.length,y.length);return n>=10?sim(x.slice(0,n),y.slice(0,n))>.75:sim(x,y)>.72}
-function tail(old,neu){   /* то, что ещё не было озвучено */
-  const want=norm(old).length,letter=/[\p{L}\p{N}]/u;let got=0,i=0;
-  for(;i<neu.length&&got<want;i++)if(letter.test(neu[i]))got++;
-  while(i<neu.length&&letter.test(neu[i]))i++;
-  return neu.slice(i).replace(/^[\s.,!?…:;»"-]+/,"");
-}
-function addLog(name,text){
-  const b=document.createElement("button");b.style.cssText="display:block;width:100%;text-align:left;margin-top:6px";
-  b.textContent=name+": "+text;b.onclick=()=>speak(b.full,name,true,null,true);b.full=text;
-  const log=$("log");log.prepend(b);if(log.children?.length>30)log.lastChild.remove();return b;
-}
-function handle(res,instant,info){
-  const now=Date.now();
-  const items=res.talk.filter(t=>t.text).map(t=>({name:t.name,text:t.text,conf:t.conf}));
-  if(cfg.hints&&res.hint.length>5)items.push({name:NAR,text:res.hint,conf:.8});
-  spoken=spoken.filter(x=>now-x.at<15000);pending=pending.filter(x=>now-x.at<2500);
-  for(const it of items){
-    const old=spoken.find(x=>match(x.text,it.text));
-    if(old){old.at=now;if(norm(it.text).length<norm(old.text).length+5)continue}
-    let p=pending.find(x=>match(x.text,it.text));
-    if(p){p.seen++;p.at=now;if(norm(it.text).length>=norm(p.text).length)p.text=it.text}
-    else pending.push(p={text:it.text,seen:1,at:now,t0:info?.t0});
-    const done=/[.!?…][»"]?$/.test(p.text);
-    if(!instant&&!(done&&(it.conf>.92||p.seen>1))&&p.seen<3)continue;   /* ждём, пока реплика прочтётся целиком */
-    const name=it.name===NAR?NAR:ensure(it.name),full=p.text;
-    let text=old?tail(old.text,full):full;
-    if(old){old.text=full;if(old.log){old.log.full=full;old.log.textContent=name+": "+full}}
-    else spoken.push({text:full,at:now,log:addLog(name,full)});
-    if(norm(text).length<2)continue;
-    for(const l of cfg.dict.split("\n")){const[a,b]=l.split("=");if(a?.trim()&&b)text=text.split(a.trim()).join(b.trim())}
-    last={name,text:full};$("who").textContent=name;$("now").textContent=full;
-    speak(text,name,false,info&&{t0:p.t0??info.t0,ocr:info.ocr});
-  }
-}
-let running=false,wake=null,frames=0;const v=$("v");
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-async function loop(){
-  let fails=0;
-  while(running){const t=Date.now();
-    if(!document.hidden&&v.videoWidth)try{const t0=performance.now(),r=await readImage(v,v.videoWidth,v.videoHeight,cfg.region);if(running){$("h2").textContent="Кадр "+(++frames)+" · "+((performance.now()-t0)/1000).toFixed(1)+" с · "+(r.raw||"текст не найден");handle(r,false,{t0,ocr:performance.now()-t0})}fails=0}
-      catch(e){say("Ошибка чтения: "+e.message);if(++fails>4){stop();break}}
-    await sleep(Math.max(pumping?150:60,200-(Date.now()-t)));
-  }
-}
-function stop(){running=false;hush();wake?.release().catch(()=>{});$("go").textContent="3. Старт"}
-function enableGo(){$("go").disabled=!(ready&&v.srcObject);if(!$("go").disabled&&!running)start()}   /* чтение начинается само */
-async function start(){
-  audio();running=true;frames=0;spoken=[];pending=[];$("go").textContent="Стоп";say("Читаю субтитры…");loop();
-  try{wake=await navigator.wakeLock.request("screen")}catch(e){}
-}
-$("go").onclick=()=>{if(running){stop();say("Остановлено.")}else start()};
-document.addEventListener("visibilitychange",async()=>{if(running&&!document.hidden){ctx?.resume();try{await v.play();wake=await navigator.wakeLock.request("screen")}catch(e){}}});
-$("again").onclick=()=>{if(last)speak(last.text,last.name,true,null,true)};
-$("skip").onclick=()=>{try{source?.stop()}catch(e){}};
-$("file").onchange=async e=>{
-  if(!ready){say("Сначала загрузите нейроголоса.");return}
-  try{const img=await createImageBitmap(e.target.files[0]);say("Читаю скриншот…");const r=await readImage(img,img.width,img.height,{x:.1,y:.72,w:.8,h:.28});
-    spoken=[];handle(r,true);say(r.talk.length?"Прочитано.":"Реплика не найдена. "+r.hint)}catch(err){say("Ошибка: "+err.message)}
-  e.target.value="";
-};
-
-/* ---------- камера и рамка ---------- */
-const stage=$("stage");
-const draw=()=>Object.assign($("box").style,{left:cfg.region.x*100+"%",top:cfg.region.y*100+"%",width:cfg.region.w*100+"%",height:cfg.region.h*100+"%"});
-function fit(){if(!v.videoWidth)return;const a=v.videoWidth/v.videoHeight;stage.style.aspectRatio=a;stage.style.maxWidth="calc(62vh * "+a+")"}
-v.onresize=fit;
-let drag=null;const pt=e=>{const r=stage.getBoundingClientRect(),c=n=>Math.min(1,Math.max(0,n));return{x:c((e.clientX-r.left)/r.width),y:c((e.clientY-r.top)/r.height)}};
-stage.onpointerdown=e=>{drag=pt(e);stage.setPointerCapture(e.pointerId)};
-stage.onpointermove=e=>{if(!drag)return;const p=pt(e);cfg.region={x:Math.min(p.x,drag.x),y:Math.min(p.y,drag.y),w:Math.abs(p.x-drag.x),h:Math.abs(p.y-drag.y)};draw()};
-stage.onpointerup=()=>{drag=null;if(cfg.region.w<.1||cfg.region.h<.05)cfg.region=DEF;draw();save()};
-$("reset").onclick=()=>{cfg.region=DEF;draw();save()};
-$("cam").onclick=async()=>{
-  audio();
-  try{
-    v.srcObject?.getTracks().forEach(t=>t.stop());
-    const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1920},height:{ideal:1080}}});
-    v.srcObject=s;await v.play();fit();say(ready?"Камера включена.":"Камера включена. Теперь нажмите «1. Загрузить нейроголоса».");enableGo();
-    const tr=s.getVideoTracks()[0],cap=tr.getCapabilities?.()||{},box=$("camctl");box.textContent="";
-    for(const[k,t]of[["zoom","Приближение"],["exposureCompensation","Яркость кадра"]]){const c=cap[k];if(!c||c.max<=c.min)continue;
-      const l=document.createElement("label"),i=document.createElement("input");i.type="range";i.min=c.min;i.max=c.max;i.step=c.step||.1;i.value=tr.getSettings()[k]??c.min;
-      i.oninput=()=>tr.applyConstraints({advanced:[{[k]:+i.value}]}).catch(()=>{});l.append(t+" ",i);box.append(l)}
-  }catch(e){say("Камера недоступна: разрешите доступ и откройте сайт по адресу, начинающемуся с https.")}
-};
-for(const k of["vol","speed","steps"]){$(k).value=cfg[k];$(k).oninput=()=>{cfg[k]=+$(k).value;if(out)out.gain.value=cfg.vol;save()}}
-$("hints").checked=cfg.hints;$("hints").onchange=()=>{cfg.hints=$("hints").checked;save()};
-$("dict").value=cfg.dict;$("dict").oninput=()=>{cfg.dict=$("dict").value;save()};
-$("wipe").onclick=()=>{cfg.chars={[NAR]:{voice:"M2",mute:false}};save();render()};
-draw();render();
-window.caches?.open("gv-models-1").then(c=>c.match(TTS+"onnx/vocoder.onnx")).then(hit=>{if(hit)$("load").click()}).catch(()=>{});
-</script>
-</body>
-</html>
+/* Screenshot OCR validation without automatically speaking. */
+let chosenImage=null;
+$('imageFile').onchange=async e=>{chosenImage=e.target.files?.[0]||null};
+$('scanImage').onclick=async()=>{if(!modelsReady){status('Сначала загрузите модели.','warn');return}if(!chosenImage){$('debugText').textContent='Сначала выберите изображение.';return}try{const image=await createImageBitmap(chosenImage);const result=await readFrame(image,image.width,image.height,cfg.region);lastManualText=result.talk.map(x=>x.speaker+': '+x.text).join('\n');$('debugText').textContent=lastManualText||'Субтитры не распознаны. Проверьте рамку и контраст изображения.'}catch(e){$('debugText').textContent='Ошибка OCR: '+e.message}};
+$('speakTest').onclick=()=>{if(!lastManualText){$('debugText').textContent='Сначала распознайте скриншот.';return}for(const line of lastManualText.split('\n')){const m=line.match(/^(.+?):\s*(.*)$/);if(m)sayCaption(m[1],m[2])}};
+window.addEventListener('beforeunload',()=>{cameraStream?.getTracks().forEach(t=>t.stop());try{wakeLock?.release()}catch{}});
+if(!navigator.mediaDevices?.getUserMedia){status('Браузер не предоставляет доступ к камере. Откройте сайт в актуальном Chrome по HTTPS.','error')}
+</script></body></html>
